@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plantilla Semanal — Estudiante Fit</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #FAF8F5;
+    --warm-white: #FFFFFF;
+    --stone: #E8E4DE;
+    --muted: #B5AFA7;
+    --text: #2C2825;
+    --text-light: #7A736B;
+    --accent: #3D5A4A;
+    --accent-light: #EBF0EC;
+    --border: #DDD9D3;
+  }
+
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; margin: 0; border-radius: 0; }
+  }
+
+  body {
+    background: var(--stone);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .page {
+    background: var(--cream);
+    width: 794px;
+    min-height: 1123px;
+    border-radius: 4px;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.08);
+    padding: 56px 60px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .brand-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--accent);
+    letter-spacing: -0.3px;
+  }
+
+  .brand-tagline {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 300;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .header-meta {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .week-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .week-input {
+    font-family: 'DM Serif Display', serif;
+    font-size: 15px;
+    color: var(--text);
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    text-align: right;
+    width: 180px;
+    padding: 2px 0;
+    outline: none;
+  }
+
+  .week-input::placeholder { color: var(--muted); font-family: 'DM Sans', sans-serif; font-size: 13px; }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  /* OBJETIVO */
+  .objetivo-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .objetivo-input {
+    background: var(--accent-light);
+    border: none;
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    border-radius: 0 4px 4px 0;
+    width: 100%;
+    outline: none;
+    resize: none;
+    min-height: 48px;
+  }
+
+  .objetivo-input::placeholder { color: var(--muted); }
+
+  /* WEEKLY GRID */
+  .grid-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .grid-header {
+    display: grid;
+    grid-template-columns: 90px 1fr 1fr 1fr;
+    background: var(--text);
+  }
+
+  .grid-header-cell {
+    padding: 10px 14px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    font-weight: 400;
+  }
+
+  .grid-header-cell:first-child {
+    color: rgba(255,255,255,0.4);
+  }
+
+  .grid-row {
+    display: grid;
+    grid-template-columns: 90px 1fr 1fr 1fr;
+    border-top: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+
+  .grid-row:first-of-type { border-top: none; }
+
+  .grid-row:hover { background: rgba(255,255,255,0.5); }
+
+  .grid-row.descanso { background: rgba(235, 240, 236, 0.4); }
+
+  .day-cell {
+    padding: 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-right: 1px solid var(--border);
+  }
+
+  .day-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .day-tag {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .grid-row.descanso .day-tag {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .cell-input {
+    border: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--text);
+    padding: 14px 14px;
+    width: 100%;
+    outline: none;
+    border-right: 1px solid var(--border);
+    resize: none;
+  }
+
+  .cell-input:last-child { border-right: none; }
+  .cell-input::placeholder { color: var(--border); }
+
+  .cell-input.descanso-cell {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 11px;
+  }
+
+  /* PROTOCOLO SALVAVIDAS */
+  .salvavidas-block {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .salvavidas-header {
+    background: var(--accent);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .salvavidas-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 14px;
+    color: white;
+    letter-spacing: 0.2px;
+  }
+
+  .salvavidas-sub {
+    font-size: 10px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-left: auto;
+  }
+
+  .salvavidas-body {
+    padding: 16px 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .salvavidas-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .salvavidas-label {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .salvavidas-input {
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--text);
+    padding: 4px 0;
+    outline: none;
+    width: 100%;
+  }
+
+  .salvavidas-input::placeholder { color: var(--border); }
+
+  /* NOTAS */
+  .notas-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .notas-area {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--text);
+    background: var(--warm-white);
+    resize: none;
+    outline: none;
+    min-height: 70px;
+    flex: 1;
+  }
+
+  .notas-area::placeholder { color: var(--border); }
+
+  /* FOOTER */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-text {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .footer-quote {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .dot { width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand">
+      <div class="brand-name">Estudiante Fit</div>
+      <div class="brand-tagline">Entrená tu cuerpo. Organizá tu vida.</div>
+    </div>
+    <div class="header-meta">
+      <div class="week-label">Semana del</div>
+      <input class="week-input" type="text" placeholder="__ / __ al __ / __">
+    </div>
+  </div>
+
+  <!-- OBJETIVO DE LA SEMANA -->
+  <div class="objetivo-block">
+    <div class="section-title">Objetivo de la semana</div>
+    <textarea class="objetivo-input" rows="2" placeholder="¿Qué querés lograr esta semana? Sé específico/a."></textarea>
+  </div>
+
+  <!-- GRID SEMANAL -->
+  <div>
+    <div class="section-title">Planificación semanal</div>
+    <div class="grid-container">
+      <div class="grid-header">
+        <div class="grid-header-cell">Día</div>
+        <div class="grid-header-cell">Entrenamiento</div>
+        <div class="grid-header-cell">Cursada / Compromisos</div>
+        <div class="grid-header-cell">Energía estimada</div>
+      </div>
+
+      <!-- LUNES -->
+      <div class="grid-row">
+        <div class="day-cell">
+          <div class="day-name">Lunes</div>
+          <div class="day-tag">Arranque</div>
+        </div>
+        <textarea class="cell-input" rows="2" placeholder="Ej: Tren superior 45'"></textarea>
+        <textarea class="cell-input" rows="2" placeholder="Ej: Análisis II 8-10h"></textarea>
+        <textarea class="cell-input" rows="2" placeholder="Alta / Media / Baja"></textarea>
+      </div>
+
+      <!-- MARTES -->
+      <div class="grid-row">
+        <div class="day-cell">
+          <div class="day-name">Martes</div>
+          <div class="day-tag"></div>
+        </div>
+        <textarea class="cell-input" rows="2" placeholder=""></textarea>
+        <textarea class="cell-input" rows="2" placeholder=""></textarea>
+        <textarea class="cell-input" rows="2" placeholder=""></textarea>
+      </div>
+
+      <!-- MIÉRCOLES -->
+      <div class="grid-row descanso">
+        <div class="day-cell">
+          <div class="day-name">Miércoles</div>
+          <div class="day-tag">Recuperación</div>
+        </div>
+        <textarea class="cell-input descanso-cell" rows="2" placeholder="Descanso activo / Caminata"></textarea>
+        <textarea class="cell-input" rows="2" placeholder=""></textarea>
+        <textarea class="cell-input" rows="2" placeholder=""></textarea>
+      </div>
+
+      <!-- JUEVES -->
+      <div class="grid-row">
+        <div class="day-cell">
+          <div class="day-name">Jueves</div>
+          <div class="day-tag"></div>
+        </div>
+        <textarea class="cell-input" rows="2" placeholder=""></textarea>
+        <textarea class="cell-input" rows="2" placeholder=""></textarea>
+        <textarea class="cell-input" rows="2" placeholder=""></textarea>
+      </div>
+
+      <!-- VIERNES -->
+      <div class="grid-row">
+        <div class="day-cell">
+          <div class="day-name">Viernes</div>
+          <div class="day-tag">Cierre</div>
+        </div>
+        <textarea class="cell-input" rows="2" placeholder=""></textarea>
+        <textarea class="cell-input" rows="2" placeholder=""></textarea>
+        <textarea class="cell-input" rows="2" placeholder=""></textarea>
+      </div>
+
+      <!-- FIN DE SEMANA -->
+      <div class="grid-row descanso">
+        <div class="day-cell">
+          <div class="day-name">Sáb / Dom</div>
+          <div class="day-tag">Flexible</div>
+        </div>
+        <textarea class="cell-input descanso-cell" rows="2" placeholder="Opcional — según cómo llegás"></textarea>
+        <textarea class="cell-input" rows="2" placeholder=""></textarea>
+        <textarea class="cell-input" rows="2" placeholder=""></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PROTOCOLO SALVAVIDAS -->
+  <div class="salvavidas-block">
+    <div class="salvavidas-header">
+      <div class="salvavidas-title">Protocolo Salvavidas</div>
+      <div class="salvavidas-sub">Para cuando todo se cae</div>
+    </div>
+    <div class="salvavidas-body">
+      <div class="salvavidas-item">
+        <div class="salvavidas-label">Si no puedo entrenar hoy, hago</div>
+        <input class="salvavidas-input" type="text" placeholder="Ej: 20' de caminata + movilidad">
+      </div>
+      <div class="salvavidas-item">
+        <div class="salvavidas-label">Mi entrenamiento mínimo viable es</div>
+        <input class="salvavidas-input" type="text" placeholder="Ej: 3 ejercicios, 20 minutos">
+      </div>
+      <div class="salvavidas-item">
+        <div class="salvavidas-label">En semana de parciales, priorizo</div>
+        <input class="salvavidas-input" type="text" placeholder="Ej: Dormir + 1 sesión corta">
+      </div>
+      <div class="salvavidas-item">
+        <div class="salvavidas-label">Si como mal un día, al día siguiente</div>
+        <input class="salvavidas-input" type="text" placeholder="Ej: Vuelvo a la rutina sin culpa">
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTAS -->
+  <div class="notas-block">
+    <div class="section-title">Notas de la semana</div>
+    <textarea class="notas-area" placeholder="Cómo me sentí, qué funcionó, qué cambiaría la próxima semana..."></textarea>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-text">@estudiantefit</div>
+    <div class="footer-quote">Sabés lo que tenés que hacer. Te falta un sistema para aplicarlo.</div>
+    <div class="badge"><div class="dot"></div>Semana ___</div>
+  </div>
+
+</div>
+</body>
+</html>
